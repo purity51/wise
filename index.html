@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wise Creatives | Wisdom Wambua</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #FF2D2D;
+      --deep: #0A0202;
+      --rust: #CC0000;
+      --cream: #FFF0F0;
+      --sage: #4D0000;
+      --text: #1A1A1A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---- NOISE OVERLAY ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--cream);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-name span { color: var(--gold); font-style: italic; }
+
+    .hero-aka {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      letter-spacing: 6px;
+      color: var(--rust);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(245,237,216,0.75);
+      max-width: 480px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1s forwards;
+    }
+
+    .btn {
+      padding: 0.9rem 2.2rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep);
+    }
+    .btn-primary:hover { background: #e8bb55; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245,237,216,0.4);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Hero Right - Visual */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 420px;
+      height: 520px;
+      margin-top: 5rem;
+    }
+
+    .hero-card {
+      position: absolute;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .hero-card-main {
+      width: 320px;
+      height: 420px;
+      background: linear-gradient(135deg, #0d0303 0%, #1f0505 40%, #0d0202 100%);
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(212,168,67,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero-card-icon {
+      font-size: 8rem;
+      opacity: 0.6;
+    }
+
+    .floating-tag {
+      position: absolute;
+      background: var(--gold);
+      color: var(--deep);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .ft1 { bottom: 80px; left: -20px; animation-delay: 1.2s; }
+    .ft2 { top: 60px; right: -10px; background: var(--rust); color: white; animation-delay: 1.4s; }
+    .ft3 { bottom: 20px; right: 20px; background: var(--sage); color: white; animation-delay: 1.6s; }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18rem;
+      color: rgba(212,168,67,0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---- SECTIONS ---- */
+    section { padding: 6rem 5rem; position: relative; }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    /* ---- ABOUT ---- */
+    .about {
+      background: #0f0f0f;
+      border-top: 1px solid rgba(212,168,67,0.1);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: rgba(245,237,216,0.75);
+      line-height: 1.9;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .stat-box {
+      border: 1px solid rgba(212,168,67,0.2);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .stat-box:hover { border-color: var(--gold); }
+
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,237,216,0.5);
+      margin-top: 0.5rem;
+    }
+
+    /* ---- SKILLS ---- */
+    .skills { background: var(--deep); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .skill-card:hover { background: rgba(212,168,67,0.05); border-color: rgba(212,168,67,0.3); transform: translateY(-4px); }
+    .skill-card:hover::after { transform: scaleX(1); }
+
+    .skill-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .skill-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .skill-desc { font-size: 0.85rem; color: rgba(245,237,216,0.55); line-height: 1.6; }
+
+    /* ---- INSTRUMENTS ---- */
+    .instruments {
+      background: linear-gradient(135deg, #0d0d0d 0%, #100404 100%);
+      border-top: 1px solid rgba(212,168,67,0.1);
+    }
+
+    .instruments-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .instrument-pill {
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(212,168,67,0.35);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: var(--cream);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .instrument-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+      z-index: -1;
+    }
+
+    .instrument-pill:hover { color: var(--deep); border-color: var(--gold); }
+    .instrument-pill:hover::before { transform: translateX(0); }
+
+    .genres-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .genre-tag {
+      padding: 0.5rem 1.2rem;
+      background: rgba(196,92,42,0.15);
+      border: 1px solid rgba(196,92,42,0.3);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rust);
+      transition: all 0.3s;
+    }
+    .genre-tag:hover { background: rgba(196,92,42,0.3); }
+
+    /* ---- EDUCATION ---- */
+    .education { background: #0f0f0f; }
+
+    .edu-card {
+      border: 1px solid rgba(212,168,67,0.2);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 700px;
+      transition: border-color 0.3s;
+    }
+    .edu-card:hover { border-color: var(--gold); }
+
+    .edu-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+
+    .edu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-course {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-desc {
+      color: rgba(245,237,216,0.6);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ---- CONTACT ---- */
+    .contact {
+      background: var(--deep);
+      text-align: center;
+      border-top: 1px solid rgba(212,168,67,0.1);
+    }
+
+    .contact .section-title { margin-bottom: 1rem; }
+
+    .contact-sub {
+      color: rgba(245,237,216,0.55);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--cream);
+      transition: color 0.3s;
+    }
+    .contact-link:hover { color: var(--gold); }
+
+    .contact-link-icon {
+      width: 56px; height: 56px;
+      border: 1px solid rgba(212,168,67,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .contact-link:hover .contact-link-icon { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+
+    .contact-link-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ---- EXPERIENCE ---- */
+    .experience { background: #0a0a0a; border-top: 1px solid rgba(255,45,45,0.1); }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .exp-column-title {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,45,45,0.2);
+    }
+
+    .exp-item {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: padding-left 0.3s;
+    }
+    .exp-item:hover { padding-left: 0.5rem; }
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .exp-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-type {
+      font-size: 0.75rem;
+      color: rgba(245,237,216,0.45);
+      letter-spacing: 1px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 2rem 5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: rgba(245,237,216,0.35);
+      letter-spacing: 1px;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .hero-right { display: none; }
+      section { padding: 4rem 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Wise Creatives</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#music">Music</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-bg-text">WISE</div>
+    <div class="hero-left">
+      <p class="hero-tag">Media Professional · Musician · Creator</p>
+      <h1 class="hero-name">Wisdom<br/><span>Wambua</span></h1>
+      <p class="hero-aka">Wise Creatives</p>
+      <p class="hero-desc">
+        A multi-talented instrumentalist, creative media professional, and storyteller — combining musical artistry with technical media expertise to deliver dynamic, impactful creative work.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#skills" class="btn btn-outline">Explore Work</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-card hero-card-main">
+          <div class="hero-card-icon">🎷</div>
+        </div>
+        <div class="floating-tag ft1">Saxophone · Piano · Guitar</div>
+        <div class="floating-tag ft2">Media Technology</div>
+        <div class="floating-tag ft3">KIMC Graduate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Where <em>Art</em> Meets<br/>Technology</h2>
+        <p>
+          Wisdom Wambua is a multi-talented creative professional with a rare combination of musical mastery and technical media skills. Trained at the Kenya Institute of Mass Communication, he brings both artistry and craft to every project.
+        </p>
+        <p>
+          Whether behind a camera, in the editing suite, or on stage with his saxophone, Wisdom's work is defined by passion, versatility, and an unwavering commitment to quality storytelling.
+        </p>
+        <div style="margin-top:2rem;">
+          <a href="#contact" class="btn btn-primary">Work With Me</a>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Instruments Played</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Music Genres</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2in1</div>
+          <div class="stat-label">Musician & Media Pro</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">KIMC</div>
+          <div class="stat-label">Trained & Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <p class="section-label">What I Do</p>
+    <h2 class="section-title">Media & Creative <em>Skills</em></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Video Editing</div>
+        <div class="skill-desc">Crafting compelling visual narratives through expert post-production editing, color grading, and storytelling.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎥</div>
+        <div class="skill-name">Directing</div>
+        <div class="skill-desc">Bringing creative visions to life — from concept to execution with a clear directorial eye.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📷</div>
+        <div class="skill-name">Photography</div>
+        <div class="skill-desc">Capturing powerful moments with technical precision and artistic composition.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎚️</div>
+        <div class="skill-name">Sound Operation</div>
+        <div class="skill-desc">Professional audio mixing, sound design, and live sound engineering for productions of all sizes.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎵</div>
+        <div class="skill-name">Songwriting</div>
+        <div class="skill-desc">Penning original compositions across R&B, Afro, Neo-soul, Jazz, Reggae, and beyond.</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎤</div>
+        <div class="skill-name">Vocals & Performance</div>
+        <div class="skill-desc">A versatile vocalist and live performer commanding any stage with energy and authenticity.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="instruments" id="music">
+    <p class="section-label">Musical Artistry</p>
+    <h2 class="section-title">Instruments & <em>Genres</em></h2>
+
+    <p style="color:rgba(245,237,216,0.6); margin-bottom: 2rem; max-width:500px; font-size:0.95rem; line-height:1.7;">
+      A mastery of multiple instruments paired with a deep love for diverse musical genres makes Wisdom a truly versatile artist.
+    </p>
+
+    <div class="instruments-list">
+      <div class="instrument-pill">🎷 Saxophone</div>
+      <div class="instrument-pill">🎹 Piano</div>
+      <div class="instrument-pill">🎸 Bass Guitar</div>
+      <div class="instrument-pill">🎸 Solo Guitar</div>
+      <div class="instrument-pill">🥁 Drums</div>
+    </div>
+
+    <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--rust); margin-bottom:1rem;">Genres</p>
+    <div class="genres-grid">
+      <div class="genre-tag">R&B</div>
+      <div class="genre-tag">Afro</div>
+      <div class="genre-tag">Neo-Soul</div>
+      <div class="genre-tag">Jazz</div>
+      <div class="genre-tag">Reggae</div>
+      <div class="genre-tag">& More</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">Where I've <em>Worked</em></h2>
+    <div class="exp-grid">
+
+      <!-- Music Venues -->
+      <div>
+        <div class="exp-column-title">🎷 Music & Performance</div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Kilaguni Serena Hotel</div><div class="exp-type">Live Instrumentalist</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Radisson Blu Hotel</div><div class="exp-type">Live Instrumentalist</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Mawimbi Seafood</div><div class="exp-type">Live Performance</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">About Thyme Restaurant</div><div class="exp-type">Live Performance</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Dusit Princess Hotel</div><div class="exp-type">Live Instrumentalist</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Aviary Lounge</div><div class="exp-type">Live Performance</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Concerts & Corporate Events</div><div class="exp-type">Shows, Karaokes & Church</div></div></div>
+      </div>
+
+      <!-- Media Work -->
+      <div>
+        <div class="exp-column-title">🎬 Media & Production</div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Oakland Tours & Safaris</div><div class="exp-type">Photography, Social Media & Digital Marketing</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Documentaries & Shows</div><div class="exp-type">Director & Production Crew</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Theatre Plays</div><div class="exp-type">Directing & Production</div></div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div><div class="exp-name">Podcasts</div><div class="exp-type">Sound Operator & Producer</div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="education" id="education">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">Academic <em>Foundation</em></h2>
+    <div class="edu-card">
+      <div class="edu-year">KIMC</div>
+      <div>
+        <div class="edu-name">Kenya Institute of Mass Communication</div>
+        <div class="edu-course">Media Technology</div>
+        <div class="edu-desc">
+          Trained in the full spectrum of media production including broadcasting, video production, photography, sound engineering, and digital media — building both the technical and creative foundations for professional excellence.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="divider"></div>
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+    <p class="contact-sub">Available for media projects, music collaborations, and creative work.</p>
+
+    <div class="contact-links">
+      <a href="tel:+254702542272" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-label">Call</div>
+        <div style="font-size:0.85rem; color:rgba(245,237,216,0.7);">+254 702 542 272</div>
+      </a>
+      <a href="https://instagram.com/wisecreatives_official" target="_blank" class="contact-link">
+        <div class="contact-link-icon">📸</div>
+        <div class="contact-link-label">Instagram</div>
+        <div style="font-size:0.85rem; color:rgba(245,237,216,0.7);">@wisecreatives_official</div>
+      </a>
+      <a href="https://tiktok.com/@wisecreatives_official" target="_blank" class="contact-link">
+        <div class="contact-link-icon">🎵</div>
+        <div class="contact-link-label">TikTok</div>
+        <div style="font-size:0.85rem; color:rgba(245,237,216,0.7);">@wisecreatives_official</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Wisdom Wambua — Wise Creatives</span>
+    <span style="color:var(--gold); letter-spacing:3px; font-size:0.7rem;">MEDIA · MUSIC · CREATIVITY</span>
+    <span>Nairobi, Kenya</span>
+  </footer>
+
+</body>
+</html>
